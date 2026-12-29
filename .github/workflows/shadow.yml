@@ -18,6 +18,7 @@ jobs:
         run: |
           unzip -o ppsspp_mhp3rd_shadow_patch.zip 'patch/*'
           python3 patch/apply.py .
+          sed -i 's/UVScale uv = gstate_c.uv;/UVScale uv{};/' GPU/Common/MHShadow.cpp
       - name: Build
         run: |
           cd "$(dirname "$(find . -maxdepth 2 -name gradlew | head -1)")"
