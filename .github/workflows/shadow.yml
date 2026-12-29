@@ -9,7 +9,7 @@ jobs:
           submodules: recursive
           fetch-depth: 0
       - name: Ambil tag versi
-        run: git fetch --tags --force https://github.com/hrydgard/ppsspp.git
+        run: git fetch --tags --force --no-recurse-submodules https://github.com/hrydgard/ppsspp.git
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
