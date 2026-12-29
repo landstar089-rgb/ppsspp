@@ -1,0 +1,26 @@
+name: Shadow APK
+on: workflow_dispatch
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Patch
+        run: |
+          unzip -o ppsspp_mhp3rd_shadow_patch.zip 'patch/*'
+          python3 patch/apply.py .
+      - name: Build
+        run: |
+          cd "$(dirname "$(find . -maxdepth 2 -name gradlew | head -1)")"
+          chmod +x gradlew
+          ./gradlew assembleNormalDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ppsspp-shadow-apk
+          path: '**/*.apk'
