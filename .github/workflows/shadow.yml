@@ -7,6 +7,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
+          fetch-depth: 0
+      - name: Ambil tag versi
+        run: git fetch --tags --force https://github.com/hrydgard/ppsspp.git
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
