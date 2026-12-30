@@ -16,7 +16,7 @@ jobs:
           java-version: 17
       - name: Patch
         run: |
-          unzip -o patch4.zip 'patch/*'
+          unzip -o patch5.zip 'patch/*'
           python3 patch/apply.py .
           sed -i '/^cmake_minimum_required/a add_compile_options(-O2)' CMakeLists.txt
       - name: Build
