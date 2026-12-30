@@ -23,6 +23,7 @@ jobs:
           sed -i 's#a.reset();#a.reset(); actorFb[actorCount - 1] = gstate.getFrameBufAddress();#' $F
           sed -i 's#|| gstate.getFrameBufAddress() != waterTarget) return;#) return;#' $F
           sed -i 's#if (a.drawn || memcmp#if (a.drawn || actorFb[i] != gstate.getFrameBufAddress() || memcmp#' $F
+          sed -i 's#< 36.0f#< 160.0f#g; s#w->waterY - 3.0f#w->waterY + 2.0f#g' $F
           sed -i '/^cmake_minimum_required/a add_compile_options(-O2)' CMakeLists.txt
       - name: Build
         run: |
