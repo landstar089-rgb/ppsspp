@@ -18,7 +18,9 @@ jobs:
         run: |
           unzip -o _mhp3rd_shadow_patch.zip 'patch/*'
           python3 patch/apply.py .
-          sed -i 's|kRes = 96;|kRes = 48;|' GPU/Common/MHShadowCore.h
+          sed -i 's|kRes = 96;|kRes = 64;|; s|kMaxTris = 16384;|kMaxTris = 65536;|' GPU/Common/MHShadowCore.h
+          sed -i 's|t\[2\]) + 0.5f,|t[2]) + 4.0f + std::min(12.0f, 0.02f * (nearest->hi.x - nearest->lo.x)),|' GPU/Common/MHShadow.cpp
+          sed -i 's|w->waterY - 7.0f|w->waterY - 3.0f|; s|kHold = 24;|kHold = 60;|' GPU/Common/MHShadow.cpp
           sed -i '/^cmake_minimum_required/a add_compile_options(-O2)' CMakeLists.txt
       - name: Build
         run: |
