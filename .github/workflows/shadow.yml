@@ -18,6 +18,7 @@ jobs:
         run: |
           unzip -o patch6.zip 'patch/*'
           python3 patch/apply.py .
+          sed -i 's#if (!g->blob) g->level#if (!shortGap) g->level#; s#feet < g->level ? 0.3f : 0.02f#feet < g->level ? 1.0f : 0.01f#' GPU/Common/MHShadow.cpp
           sed -i '/^cmake_minimum_required/a add_compile_options(-O2)' CMakeLists.txt
       - name: Build
         run: |
