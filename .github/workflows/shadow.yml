@@ -16,9 +16,8 @@ jobs:
           java-version: 17
       - name: Patch
         run: |
-          unzip -o ppsspp_mhp3rd_shadow_patch.zip 'patch/*'
+          unzip -o _mhp3rd_shadow_patch.zip 'patch/*'
           python3 patch/apply.py .
-          sed -i 's|UVScale uv = gstate_c.uv;|UVScale uv{};|' GPU/Common/MHShadow.cpp
           sed -i 's|kRes = 96;|kRes = 48;|' GPU/Common/MHShadowCore.h
           sed -i '/^cmake_minimum_required/a add_compile_options(-O2)' CMakeLists.txt
       - name: Build
