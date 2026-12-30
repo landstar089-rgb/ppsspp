@@ -18,6 +18,11 @@ jobs:
         run: |
           unzip -o patch3.zip 'patch/*'
           python3 patch/apply.py .
+          F=GPU/Common/MHShadow.cpp
+          sed -i 's#u32 waterTarget = 0;#u32 waterTarget = 0;\nu32 actorFb[32];#' $F
+          sed -i 's#a.reset();#a.reset(); actorFb[actorCount - 1] = gstate.getFrameBufAddress();#' $F
+          sed -i 's#|| gstate.getFrameBufAddress() != waterTarget) return;#) return;#' $F
+          sed -i 's#if (a.drawn || memcmp#if (a.drawn || actorFb[i] != gstate.getFrameBufAddress() || memcmp#' $F
           sed -i '/^cmake_minimum_required/a add_compile_options(-O2)' CMakeLists.txt
       - name: Build
         run: |
